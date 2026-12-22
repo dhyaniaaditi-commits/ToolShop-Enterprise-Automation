@@ -1,0 +1,36 @@
+{
+"validUser": {
+"firstName": "Test",
+"lastName": "User",
+"email": "testuser@example.com",
+"password": "TestPassword123!"
+},
+"invalidUser": {
+"firstName": "Invalid",
+"lastName": "User",
+"email": "invalid-email",
+"password": "wrong"
+},
+"emptyUser": {
+"firstName": "",
+"lastName": "",
+"email": "",
+"password": ""
+},
+"duplicateUser": {
+"firstName": "Existing",
+"lastName": "User",
+"email": "existinguser@example.com",
+"password": "TestPassword123!"
+},
+"boundaryUsers": {
+"minimumPassword": {
+"email": "minpassword@example.com",
+"password": "Test1!"
+},
+"maximumPassword": {
+"email": "maxpassword@example.com",
+"password": "TestPassword123456789!"
+}
+}
+}

@@ -1,0 +1,44 @@
+{
+"availableProducts": [
+{
+"productName": "Product One",
+"productId": "PRODUCT001",
+"category": "Electronics",
+"price": 1000,
+"quantity": 1,
+"availability": "in-stock"
+},
+{
+"productName": "Product Two",
+"productId": "PRODUCT002",
+"category": "Electronics",
+"price": 2500,
+"quantity": 2,
+"availability": "in-stock"
+},
+{
+"productName": "Product Three",
+"productId": "PRODUCT003",
+"category": "Accessories",
+"price": 500,
+"quantity": 1,
+"availability": "in-stock"
+}
+],
+"negativeProducts": [
+{
+"productId": "INVALID001",
+"expectedResult": "Product not found"
+},
+{
+"productId": "OUTOFSTOCK001",
+"expectedResult": "Product unavailable"
+}
+],
+"boundaryProducts": {
+"minimumPrice": 1,
+"maximumPrice": 100000,
+"minimumQuantity": 1,
+"maximumQuantity": 30
+}
+}
