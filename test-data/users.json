@@ -2,8 +2,8 @@
 "validUser": {
 "firstName": "Test",
 "lastName": "User",
-"email": "testuser@example.com",
-"password": "TestPassword123!"
+"email": "customer@practicesoftwaretesting.com",
+"password": "welcome01!"
 },
 "invalidUser": {
 "firstName": "Invalid",
@@ -20,17 +20,43 @@
 "duplicateUser": {
 "firstName": "Existing",
 "lastName": "User",
-"email": "existinguser@example.com",
+"email": "testuser@example.com",
 "password": "TestPassword123!"
 },
 "boundaryUsers": {
 "minimumPassword": {
 "email": "minpassword@example.com",
-"password": "Test1!"
+"password": "Test!"
 },
 "maximumPassword": {
 "email": "maxpassword@example.com",
-"password": "TestPassword123456789!"
+"password": "TestPassword1234567890!"
+}},
+
+"admin": {
+"username": "toolshop_admin",
+"email": "admin@toolshop.com",
+"password": "Admin@123",
+"role": "admin"
+},
+"customer": {
+"username": "toolshop_customer",
+"email": "customer3@practicesoftwaretesting.com",
+"password": "pass123",
+"role": "customer"
+},
+"guest": {
+"username": "toolshop_guest",
+"email": "guest@toolshop.com",
+"password": "Guest@123",
+"role": "guest"
+},
+"manager": {
+    "username": "toolshop_manager",
+    "email": "manager@toolshop.com",
+    "password": "Manager@123",
+    "role": "manager"
 }
 }
-}
+
+

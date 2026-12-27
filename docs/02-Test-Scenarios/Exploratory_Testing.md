@@ -123,3 +123,70 @@ Exploratory testing will be considered complete when:
 
 Document Owner: Aaditi Dhyani
 Review Status: In Progress
+
+
+Product Overview – Exploratory Testing Findings
+
+Findings
+
+1. Search Validation
+
+EXP001 – Minimum Search Length
+
+* Observation: Searching with 2 characters does not display a validation error.
+* Expected: Search should enforce the minimum 3-character requirement.
+* Status: Potential defect – validation behaviour requires investigation.
+
+EXP002 – Maximum Search Length
+
+* Observation: Searching with 41 characters does not display a validation error.
+* Expected: Search should enforce the maximum 40-character requirement.
+* Status: Potential defect – validation behaviour requires investigation.
+
+2. Filter and Sorting Functionality
+
+EXP003 – Reset Filters
+
+* Observation: No Reset/Clear Filters option is available.
+* Status: Feature unavailable.
+
+EXP004 – Reset Sorting
+
+* Observation: No Reset Sorting option is available.
+* Status: Feature unavailable.
+
+EXP005 – Reset Price Range
+
+* Observation: No Reset Price Range option is available.
+* Status: Feature unavailable.
+
+3. Discount and Stock Information
+
+EXP006 – Discount Information
+
+* Observation: No discount information section is available.
+* Status: Feature unavailable.
+
+EXP007 – Stock Information
+
+* Observation: No stock availability information section is available.
+* Status: Feature unavailable.
+
+Summary
+
+Total findings: 7
+
+Category	Findings
+Potential validation defects	2
+Missing reset functionality	3
+Missing product information	2
+Total	7
+
+Recommendations
+
+1. Investigate search validation for minimum and maximum character limits.
+2. Evaluate whether reset functionality should be introduced for filters, sorting, and price range.
+3. Confirm whether discount and stock information are supported requirements.
+4. Update functional test scenarios based on actual application capabilities.
+
+Exploratory testing status: COMPLETED.

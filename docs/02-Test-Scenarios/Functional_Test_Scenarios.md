@@ -68,23 +68,110 @@ FS-AUTH-003	Login with unregistered email	Application should reject authenticati
 FS-AUTH-004	Login with empty credentials	Mandatory field validation should appear	P1
 FS-AUTH-005	Logout from an authenticated session	User session should terminate successfully	P1
 
-4.3 Product Catalogue
+4.3 Product Overview 
 
-Scenario ID	Test Scenario	Expected Result	Priority
-FS-PROD-001	View available products	Product catalogue should display available products	P0
-FS-PROD-002	View individual product details	Correct product information should appear	P1
-FS-PROD-003	View product price	Correct product price should be displayed	P1
-FS-PROD-004	View unavailable products	Stock availability should be represented correctly	P1
-FS-PROD-005	Navigate between product categories	Relevant products should be displayed	P2
+Module A: Product Listing
 
-4.4 Product Search and Filtering
+Test ID	Test Scenario	Expected Result	Priority
+PO001	Verify products are displayed on the listing page.	Products should be displayed in a grid with relevant information.	P0
+PO002	Verify product names and prices.	Each product should display its correct name and price.	P1
+PO003	Verify product images.	Product images should load correctly.	P1
+PO004	Verify product listing pagination.	Products should be distributed across pages correctly.	P0
+PO005	Verify product count on each page.	Displayed product count should match the configured pagination size or remaining products.	P1
 
-Scenario ID	Test Scenario	Expected Result	Priority
-FS-SEARCH-001	Search using an existing product name	Matching products should appear	P1
-FS-SEARCH-002	Search using a partial product name	Relevant matching products should appear	P2
-FS-SEARCH-003	Search using a nonexistent product	Appropriate no-results message should appear	P2
-FS-SEARCH-004	Filter products by category	Products matching the selected category should appear	P1
-FS-SEARCH-005	Sort products by price	Products should be sorted correctly	P2
+Module B: Product Search
+
+Test ID	Test Scenario	Expected Result	Priority
+PO006	Search using a complete product name.	Matching product should be displayed.	P0
+PO007	Search using a partial product name.	Relevant matching products should be displayed.	P0
+PO008	Search using a case-insensitive product name.	Search should return matching products regardless of letter case.	P1
+PO009	Search using 2 characters.	Application should handle input below the minimum 3-character requirement.	P1
+PO010	Search using exactly 3 characters.	Search should accept the minimum valid length.	P1
+PO011	Search using exactly 40 characters.	Search should accept the maximum valid length.	P1
+PO012	Search using 41 characters.	Application should handle input exceeding the maximum 40-character requirement.	P1
+PO013	Search for a nonexistent product.	Appropriate no-results message should be displayed.	P1
+PO014	Search using special characters.	Application should handle special characters safely without errors.	P1
+PO015	Clear search and verify product listing restoration.	Default product listing should be restored.	P1
+
+Module C: Category Filtering
+
+Test ID	Test Scenario	Expected Result	Priority
+PO016	Filter products using a valid category.	Only products belonging to the selected category should appear.	P0
+PO017	Verify all displayed products belong to the selected category.	Every displayed product should match the selected category.	P0
+PO018	Filter products using a child category.	Only products belonging to the selected child category should appear.	P1
+PO019	Change the selected category.	Product results should update according to the newly selected category.	P1
+PO020	Verify search and category filtering together.	Results should match both search criteria and selected category.	P1
+
+Module D: Brand Filtering
+
+Test ID	Test Scenario	Expected Result	Priority
+PO021	Filter products using a valid brand.	Only products belonging to the selected brand should appear.	P0
+PO022	Verify all displayed products belong to the selected brand.	Every displayed product should match the selected brand.	P0
+PO023	Change the selected brand.	Product results should update according to the newly selected brand.	P1
+PO024	Verify category and brand filters together.	Only products matching both category and brand should appear.	P0
+
+Module E: Product Sorting
+
+Test ID	Test Scenario	Expected Result	Priority
+PO025	Sort products by name ascending.	Products should appear in alphabetical order.	P1
+PO026	Sort products by name descending.	Products should appear in reverse alphabetical order.	P1
+PO027	Sort products by price ascending.	Lowest-priced products should appear first.	P0
+PO028	Sort products by price descending.	Highest-priced products should appear first.	P0
+PO029	Change sorting multiple times.	Product ordering should update correctly with each selection.	P1
+PO030	Apply sorting after filtering.	Filtered results should remain intact and be sorted correctly.	P1
+
+Module F: Price Range Filtering
+
+Test ID	Test Scenario	Expected Result	Priority
+PO031	Verify default price range ($1–$100).	Default minimum and maximum price values should be displayed.	P1
+PO032	Filter products using a custom price range.	Only products within the selected price range should appear.	P0
+PO033	Verify products within the selected price range.	Every displayed product should satisfy the selected minimum and maximum price conditions.	P0
+PO034	Set minimum and maximum prices to the same value.	Application should correctly handle the selected price boundary.	P1
+PO035	Apply price filtering with category filtering.	Results should satisfy both category and price criteria.	P1
+
+Module G: Pagination
+
+Test ID	Test Scenario	Expected Result	Priority
+PO036	Navigate to the next page.	Next page products should be displayed correctly.	P0
+PO037	Navigate to the previous page.	Previous page products should be displayed correctly.	P0
+PO038	Verify first-page navigation.	First page should be displayed correctly.	P1
+PO039	Verify last-page navigation.	Last page should be displayed correctly.	P1
+PO040	Verify pagination after applying filters.	Pagination should display only filtered products.	P1
+PO041	Verify pagination after searching.	Pagination should display only matching search results.	P1
+
+Module H: Product Details
+
+Test ID	Test Scenario	Expected Result	Priority
+PO042	Open a product from the listing page.	Corresponding product details page should open.	P0
+PO043	Verify product details page loads successfully.	Product details page should display the selected product information.	P0
+PO044	Verify product name consistency between listing and details.	Product name should remain consistent across both pages.	P0
+PO045	Verify product price consistency.	Product price should remain consistent across both pages.	P0
+PO046	Navigate back to product listing.	User should return to the product listing page.	P1
+
+
+
+Automation Strategy
+
+Module	                Proposed Automation
+Product Listing	        Playwright UI Automation
+Product Search	        Playwright UI Automation
+Category Filtering	    Playwright UI Automation
+Brand Filtering	        Playwright UI Automation
+Product Sorting	        Playwright UI Automation
+Price Range Filtering	Playwright UI Automation
+Pagination	            Playwright UI Automation
+Product Details	        Playwright UI Automation
+Product Data Consistency	UI + API Validation, where API support exists
+
+Known Exploratory Testing Observations
+
+1. Search does not display validation messages for inputs below 3 characters.
+2. Search does not display validation messages for inputs exceeding 40 characters.
+3. Reset functionality is unavailable for filters, sorting, and price range.
+4. Discount information is unavailable.
+5. Stock information is unavailable.
+
+
 
 4.5 Shopping Cart
 

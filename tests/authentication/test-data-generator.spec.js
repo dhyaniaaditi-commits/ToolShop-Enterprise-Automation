@@ -6,7 +6,7 @@ import {
     generateRandomQuantity,
     generateTestUser,
     generateProductData
-} from '../utils/data-generator.js';
+} from '../../utils/data-generator.js';
 
 test('Validate dynamic test data generation', async () => {
 
